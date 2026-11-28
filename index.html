@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>好みの音楽さがし｜好きな曲・ジャンルからAIがおすすめの曲を紹介（試聴つき）</title>
+<meta name="description" content="いま好きな曲やアーティスト、好きなジャンル・気分を選ぶと、AIがあなたの好みに合いそうな曲を選んで紹介します。曲はすべて配信中の実在の曲だけで、その場で30秒試聴でき、Apple Music・Spotify・YouTubeで続きを聴けます。登録不要・無料。">
+<meta property="og:title" content="好みの音楽さがし｜AIがあなた向けの曲を紹介">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#34325e">
+<link rel="canonical" href="https://ongaku.hibitool.com/">
+<meta property="og:url" content="https://ongaku.hibitool.com/">
+<meta property="og:image" content="https://ongaku.hibitool.com/og-image.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="音楽さがし">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1eff6;--paper:#fff;--ink:#24223a;--sub:#6a6880;--line:#dcd8e8;--main:#34325e;--accent:#e0615a;--soft:#ecebf6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{background:var(--main);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+header.top svg{width:34px;height:34px;flex:none}
+header.top h1{margin:0;font-size:20px;font-weight:900;letter-spacing:.04em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.lead{font-size:14px;color:var(--sub);margin:14px 0 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-top:16px;padding:16px 18px}
+.q{margin:0 0 16px}
+.q:last-child{margin-bottom:0}
+.q>b{display:block;font-size:15px;margin-bottom:6px}
+.q>b small{font-weight:500;color:var(--sub);font-size:12px;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px}
+.chips button.on{background:var(--main);border-color:var(--main);color:#fff}
+textarea,input[type=text],select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;font-size:16px}
+textarea{resize:vertical;min-height:70px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--main);outline-offset:-1px}
+.two{display:flex;gap:10px}
+.two>*{flex:1}
+details.more{margin-top:4px}
+details.more summary{cursor:pointer;color:var(--main);font-size:14px;margin-bottom:10px}
+.go{display:block;width:100%;margin-top:18px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:18px;font-weight:900;padding:14px;letter-spacing:.05em}
+.go:disabled{opacity:.55;cursor:default}
+.msg{font-size:14px;color:var(--sub);text-align:center;margin:10px 0 0;min-height:1.4em}
+.msg.err{color:#b3261e}
+.bar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:8px;display:none}
+.bar i{display:block;height:100%;width:30%;background:var(--main);border-radius:4px;animation:mv 1.2s ease-in-out infinite}
+@keyframes mv{0%{margin-left:-30%}100%{margin-left:100%}}
+.summary{margin:22px 0 4px;font-size:15px}
+.summary b{display:block;font-size:19px;font-weight:900;color:var(--main)}
+.song{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.art{position:relative;flex:none;width:96px;height:96px;border-radius:8px;overflow:hidden;background:var(--soft)}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art button{position:absolute;inset:0;border:0;background:rgba(0,0,0,.18);color:#fff;display:flex;align-items:center;justify-content:center}
+.art button svg{width:40px;height:40px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.art button.on{background:rgba(52,50,94,.55)}
+.info{flex:1;min-width:0}
+.t{font-size:17px;font-weight:900;line-height:1.35;word-break:break-word}
+.a{font-size:14px;color:var(--sub)}
+.a span{font-size:12px;margin-left:6px}
+.why{font-size:14px;margin:6px 0 0}
+.note{font-size:12px;color:var(--sub);margin:4px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.links a{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink);text-decoration:none;background:#fff}
+.links .fb{margin-left:auto;display:flex;gap:4px}
+.links .fb button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px}
+.links .fb button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.links .fb button.ng.on{background:var(--sub);border-color:var(--sub)}
+.rest ul{margin:6px 0 0;padding-left:1.2em;font-size:14px}
+.rest li{margin:3px 0}
+.rest a{font-size:12px;color:var(--main);margin-left:4px}
+.again{display:block;margin:16px auto 0;border:2px solid var(--main);background:#fff;color:var(--main);border-radius:10px;padding:10px 20px;font-weight:900;font-size:16px}
+.sec h2{font-size:17px;margin:0 0 8px}
+.favs{list-style:none;margin:0;padding:0}
+.favs li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.favs li:first-child{border-top:0}
+.favs img{width:44px;height:44px;border-radius:6px;flex:none;background:var(--soft)}
+.favs .n{flex:1;min-width:0;font-size:14px;line-height:1.4}
+.favs .n small{display:block;color:var(--sub);font-size:12px}
+.favs a{font-size:12px;color:var(--main)}
+.favs button{border:0;background:none;color:var(--sub);font-size:18px;padding:0 4px}
+.empty{font-size:14px;color:var(--sub);margin:0}
+.read{margin-top:26px;font-size:14px}
+.read h2{font-size:17px}
+.read dt{font-weight:700;margin-top:12px}
+.read dd{margin:2px 0 0;color:#3a3850}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:26px 16px 36px}
+footer a{color:var(--sub)}
+@media (max-width:480px){.song{gap:10px}.art{width:80px;height:80px}.t{font-size:16px}.links .fb{margin-left:0}}
+</style>
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どうやって曲を選んでいますか？", "acceptedAnswer": {"@type": "Answer", "text": "入力した好みを AI（Cloudflare Workers AI で動く OpenAI の gpt-oss-120b）に渡し、好みに合いそうなアーティストと曲、その理由を挙げてもらいます。AI は曲名を思い違えることがあるため、Apple の曲データ（iTunes Search API）で1曲ずつ配信されているかを確かめます。曲が見つかればその曲を、見つからなければそのアーティストの人気曲を表示します（カードに「AIが選んだ曲」「AIが選んだアーティストの人気曲」と書いてあります）。"}}, {"@type": "Question", "name": "試聴は無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Apple が公開している約30秒の試聴をそのまま再生しています。続きは各曲の「Apple Music」「Spotify」「YouTube」から聴けます（それぞれのサービスの条件に従います）。"}}, {"@type": "Question", "name": "性別や年代は何に使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "年代は「懐かしい曲」の参考にします。性別は答えなくても大丈夫で、性別だけで好みを決めつけないよう AI に伝えています。"}}, {"@type": "Question", "name": "入力した内容は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容と「♡」を付けた曲は、この端末のブラウザの中にだけ保存します。"}}, {"@type": "Question", "name": "毎回ちがう曲が出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "AI は毎回少しずつちがう曲を選びます。「ほかの曲もさがす」では、すでに紹介した曲を除いて選び直します。"}}]}</script><!--/FAQ-->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e0615a"/><path d="M13 9v12.2A3.8 3.8 0 1 0 15.4 25V13.6l8-1.8v7.4a3.8 3.8 0 1 0 2.4 3.6V7z" fill="#fff"/></svg>
+  <h1>好みの音楽さがし</h1>
+</div></header>
+
+<main class="wrap">
+  <p class="lead">いま好きな曲や、好きなジャンル・気分を教えてください。AIがあなたの好みを読み取って、合いそうな曲を選びます。紹介するのは配信中の実在の曲だけで、その場で試聴できます。</p>
+
+  <section class="card" id="form">
+    <div class="q"><b>いま好きな曲・アーティスト</b>
+      <textarea id="likes" maxlength="200" placeholder="例：あいみょん「マリーゴールド」、King Gnu、Vaundy の「怪獣の花唄」"></textarea>
+    </div>
+    <div class="q"><b>聞きたい音楽</b><div class="chips" id="region" data-one="1"></div></div>
+    <div class="q"><b>好きなジャンル<small>いくつでも</small></b><div class="chips" id="genres"></div></div>
+    <div class="q"><b>声・編成</b><div class="chips" id="vocal" data-one="1"></div></div>
+    <div class="q"><b>今の気分・聞く場面<small>3つまで・なくても大丈夫</small></b><div class="chips" id="moods" data-max="3"></div></div>
+    <details class="more" id="more">
+      <summary>もっとくわしく（年代・苦手なもの・あなたについて）</summary>
+      <div class="q"><b>曲の年代</b><div class="chips" id="era" data-one="1"></div></div>
+      <div class="q"><b>苦手なもの<small>なくても大丈夫</small></b>
+        <input type="text" id="dislikes" maxlength="120" placeholder="例：激しいシャウト、ラップが多い曲">
+      </div>
+      <div class="q"><b>あなたについて<small>なくても大丈夫</small></b>
+        <div class="two">
+          <select id="gender" aria-label="性別"><option value="">性別（答えない）</option><option>女性</option><option>男性</option><option>その他</option></select>
+          <select id="age" aria-label="年代"><option value="">年代（答えない）</option><option>10代</option><option>20代</option><option>30代</option><option>40代</option><option>50代</option><option>60代以上</option></select>
+        </div>
+      </div>
+    </details>
+    <button class="go" id="go">AIにおすすめしてもらう</button>
+    <div class="bar" id="bar"><i></i></div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+
+  <section id="result"></section>
+
+  <section class="card sec">
+    <h2>♡ 気に入った曲</h2>
+    <ul class="favs" id="favs"></ul>
+  </section>
+
+  <section class="read">
+    <h2>使い方</h2>
+    <p>「いま好きな曲・アーティスト」に1曲でも書くと、その曲に近い雰囲気の曲が選ばれやすくなります。ジャンルや気分だけでも選べます。気に入った曲に「♡」、合わなかった曲に「いまいち」を付けてから「ほかの曲もさがす」を押すと、その感想をふまえて次の曲を選び直します。</p>
+    <h2 style="margin-top:14px">よくある質問</h2>
+    <dl class="faq">
+      <dt>どうやって曲を選んでいますか？</dt>
+      <dd>入力した好みを AI（Cloudflare Workers AI で動く OpenAI の gpt-oss-120b）に渡し、好みに合いそうなアーティストと曲、その理由を挙げてもらいます。AI は曲名を思い違えることがあるため、Apple の曲データ（iTunes Search API）で1曲ずつ配信されているかを確かめます。曲が見つかればその曲を、見つからなければそのアーティストの人気曲を表示します（カードに「AIが選んだ曲」「AIが選んだアーティストの人気曲」と書いてあります）。</dd>
+      <dt>試聴は無料ですか？</dt>
+      <dd>はい。Apple が公開している約30秒の試聴をそのまま再生しています。続きは各曲の「Apple Music」「Spotify」「YouTube」から聴けます（それぞれのサービスの条件に従います）。</dd>
+      <dt>性別や年代は何に使いますか？</dt>
+      <dd>年代は「懐かしい曲」の参考にします。性別は答えなくても大丈夫で、性別だけで好みを決めつけないよう AI に伝えています。</dd>
+      <dt>入力した内容は保存されますか？</dt>
+      <dd>おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容と「♡」を付けた曲は、この端末のブラウザの中にだけ保存します。</dd>
+      <dt>毎回ちがう曲が出ますか？</dt>
+      <dd>AI は毎回少しずつちがう曲を選びます。「ほかの曲もさがす」では、すでに紹介した曲を除いて選び直します。</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>曲の情報・ジャケット・試聴は Apple の iTunes Search API を使っています ・ <a href="https://hibitool.com/">日々のツール（hibitool.com）</a> ・ <a href="https://hibitool.com/privacy.html">プライバシーポリシー</a></footer>
+
+<audio id="player" preload="none"></audio>
+
+<script>
+const KEY = "ongaku-data", API = "https://ai.hibitool.com/music";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+const OPT = {
+  region: ["邦楽", "洋楽", "K-POP", "アニソン・ボカロ", "どれでも"],
+  genres: ["J-POP", "ロック", "ヒップホップ", "R&B・ソウル", "ダンス・EDM", "シティポップ", "バラード", "アイドル", "フォーク・弾き語り", "メタル・ラウド", "ジャズ", "クラシック", "ローファイ・チル", "レゲエ", "演歌・歌謡曲", "映画・ゲーム音楽"],
+  vocal: ["男性ボーカル", "女性ボーカル", "グループ・バンド", "歌なし（インスト）", "どれでも"],
+  moods: ["元気を出したい", "落ち着きたい", "しみじみ泣きたい", "作業・勉強中", "ドライブ", "運動中", "寝る前", "恋をしている", "朝の支度"],
+  era: ["最近の曲", "2000〜2010年代", "1990年代以前", "どれでも"]
+};
+let S = { f: { region: "どれでも", genres: [], vocal: "どれでも", moods: [], era: "どれでも", likes: "", dislikes: "", gender: "", age: "" }, fav: [], ng: [], seen: [], last: null };
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) S = Object.assign(S, d, { f: Object.assign(S.f, d.f || {}) }); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ---- 入力欄 ----
+function chips(id) {
+  const box = $(id), one = box.dataset.one, max = +box.dataset.max || 99;
+  box.innerHTML = OPT[id].map(v => `<button type="button" data-v="${esc(v)}">${esc(v)}</button>`).join("");
+  const paint = () => box.querySelectorAll("button").forEach(b => b.classList.toggle("on", one ? S.f[id] === b.dataset.v : S.f[id].includes(b.dataset.v)));
+  box.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const v = b.dataset.v;
+    if (one) S.f[id] = v;
+    else if (S.f[id].includes(v)) S.f[id] = S.f[id].filter(x => x !== v);
+    else { S.f[id].push(v); if (S.f[id].length > max) S.f[id].shift(); }
+    paint(); save();
+  };
+  paint();
+}
+Object.keys(OPT).forEach(chips);
+["likes", "dislikes", "gender", "age"].forEach(id => { $(id).value = S.f[id] || ""; $(id).oninput = $(id).onchange = () => { S.f[id] = $(id).value; save(); }; });
+if (S.f.era !== "どれでも" || S.f.dislikes || S.f.gender || S.f.age) $("more").open = true;
+
+// ---- iTunes で実在を確かめる ----
+const norm = s => String(s || "").toLowerCase().normalize("NFKC")
+  .replace(/[\(（\[【].*?[\)）\]】]/g, "").replace(/feat\..*$/, "")
+  .replace(/[\s・\-‐－_.,、。'’"“”!！?？&＆~〜:：\/]/g, "");
+const near = (a, b) => { a = norm(a); b = norm(b); return !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 2 && (a.includes(b) || b.includes(a)))); };
+// 検索結果はこのタブを閉じるまで覚えておく（Apple の検索は1分に20回ほどまで）
+const cache = {};
+async function itunes(params) {
+  const q = new URLSearchParams(Object.assign({ country: "JP", lang: "ja_jp", media: "music", entity: "song", limit: "50" }, params)).toString();
+  if (cache[q]) return cache[q];
+  try { const c = sessionStorage.getItem("it:" + q); if (c) return (cache[q] = JSON.parse(c)); } catch (e) {}
+  // 混み合うと 403 が返るので、少し待って3回まで試す
+  let r;
+  for (let i = 0; i < 4; i++) {
+    if (i) await new Promise(ok => setTimeout(ok, 1500 * i));
+    try { r = await fetch("https://itunes.apple.com/search?" + q); } catch (e) { r = null; }
+    if (r && r.ok) break;
+  }
+  if (!r || !r.ok) throw new Error("itunes");
+  const j = await r.json();
+  const keep = ["trackId", "trackName", "artistName", "collectionName", "artworkUrl100", "trackViewUrl", "previewUrl", "releaseDate", "primaryGenreName"];
+  const list = (j.results || []).filter(x => x.kind === "song" && x.trackViewUrl).map(x => Object.fromEntries(keep.map(k => [k, x[k]])));
+  try { sessionStorage.setItem("it:" + q, JSON.stringify(list)); } catch (e) {}
+  return (cache[q] = list);
+}
+function pack(x, s, sub) {
+  return {
+    id: x.trackId, title: x.trackName, artist: x.artistName, reason: s.reason,
+    art: safeUrl((x.artworkUrl100 || "").replace("100x100bb", "200x200bb")), url: safeUrl(x.trackViewUrl),
+    preview: safeUrl(x.previewUrl), year: (x.releaseDate || "").slice(0, 4), genre: x.primaryGenreName || "",
+    sub: sub ? s.title : ""
+  };
+}
+// ライブ版・カラオケ・リミックスなどは後回し
+const ALT = /live|ライブ|instrumental|inst\.|off vocal|karaoke|カラオケ|remix|acoustic|ver\.|version|tv size|edit\)/i;
+const best = list => list.find(x => !ALT.test(x.trackName + " " + (x.collectionName || ""))) || list.find(x => !ALT.test(x.trackName)) || list[0];
+// ローマ字表記などで名前が合わないときは、アーティスト検索で大半を占める名前を本人とみなす
+function mainArtist(list) {
+  const top = list.slice(0, 10), c = {};
+  top.forEach(x => c[x.artistName] = (c[x.artistName] || 0) + 1);
+  const [name, n] = Object.entries(c).sort((a, b) => b[1] - a[1])[0] || [];
+  return n >= 6 ? name : "";
+}
+async function verify(s, used) {
+  const ok = x => !used.has(x.trackId) && !seenKey(x.trackName, x.artistName);
+  // アーティストで1回だけ検索し、その中から AI の挙げた曲をさがす。なければ人気曲（検索の上位）
+  const r2 = await itunes({ term: s.artist, attribute: "artistTerm" });
+  let c;
+  const real = r2.some(x => near(x.artistName, s.artist)) ? s.artist : mainArtist(r2);
+  if (!real) return null;
+  c = r2.filter(x => near(x.artistName, real) && near(x.trackName, s.title) && ok(x));
+  if (c.length) return pack(best(c), s, false);
+  c = r2.filter(x => near(x.artistName, real) && ok(x) && !inLikes(x.trackName));
+  return c.length ? pack(best(c), s, true) : null;
+}
+const seenKey = (t, a) => S.seen.some(k => k === norm(t) + "|" + norm(a)) || S.fav.some(f => norm(f.title) === norm(t) && norm(f.artist) === norm(a));
+const likedArtist = a => { const l = norm(S.f.likes), n = norm(a); return n.length >= 2 && l.includes(n); };
+const inLikes = t => { const l = norm(S.f.likes), n = norm(t); return n.length >= 2 && l.includes(n); };
+
+// ---- おすすめを頼む ----
+let busy = false;
+async function ask(more) {
+  if (busy) return;
+  const f = S.f;
+  if (!f.likes.trim() && !f.genres.length) { msg("好きな曲・アーティストを書くか、ジャンルを1つ以上選んでください。", 1); return; }
+  busy = true; $("go").disabled = true; $("bar").style.display = "block";
+  const again = document.querySelector(".again"); if (again) again.disabled = true;
+  msg("AIがあなたの好みを読み取って、曲を選んでいます…（20秒ほどかかります）");
+  const body = {
+    region: f.region, genres: f.genres, vocal: f.vocal, moods: f.moods, era: f.era,
+    likes: f.likes, dislikes: f.dislikes, gender: f.gender, age: f.age,
+    fav: S.fav.slice(0, 10).map(x => x.title + "／" + x.artist),
+    ng: S.ng.slice(0, 10),
+    m: "oss",
+    seen: more ? S.seen.slice(-40).map(k => (S.seenName || {})[k]).filter(Boolean) : []
+  };
+  try {
+    let j = null;
+    for (let i = 0; i < 2 && !j; i++) {
+      try {
+        const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        if (r.ok) j = await r.json();
+      } catch (e) {}
+    }
+    if (!j || !j.songs) throw new Error("ai");
+    const out = [], used = new Set(), per = {}, failed = [];
+    let n = 0, limited = false;
+    const queue = j.songs.filter(x => !/[※＊]|除外|注意/.test(x.reason || "") && !likedArtist(x.artist));
+    async function worker() {
+      while (queue.length && out.length < 8 && !limited) {
+        const s = queue.shift();
+        try {
+          const v = await verify(s, used);
+          if (v && !used.has(v.id) && !per[norm(v.artist)] && !likedArtist(v.artist)) { used.add(v.id); per[norm(v.artist)] = (per[norm(v.artist)] || 0) + 1; out.push(v); }
+        } catch (e) { limited = true; failed.push(s); }
+        n++; msg(`曲が配信されているか確かめています…（${n}／${j.songs.length}）`);
+      }
+    }
+    await Promise.all([worker(), worker()]);
+    out.splice(8);
+    const rest = limited ? failed.concat(queue).slice(0, Math.max(0, 8 - out.length)) : [];
+    if (!out.length && !rest.length) throw new Error(limited ? "itunes" : "none");
+    // 並びは AI の順に戻す
+    const order = j.songs.map(s => norm(s.artist));
+    out.sort((a, b) => order.findIndex(x => near(x, a.artist)) - order.findIndex(x => near(x, b.artist)));
+    S.seenName = S.seenName || {};
+    out.forEach(v => { const k = norm(v.title) + "|" + norm(v.artist); if (!S.seen.includes(k)) S.seen.push(k); S.seenName[k] = v.title + "／" + v.artist; });
+    if (S.seen.length > 120) { S.seen.splice(0, S.seen.length - 120); for (const k in S.seenName) if (!S.seen.includes(k)) delete S.seenName[k]; }
+    S.last = { summary: j.summary, songs: out, rest: rest.map(s => ({ title: s.title, artist: s.artist })), at: Date.now() };
+    save(); drawResult(); msg("");
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    msg(e.message === "itunes" ? "曲の確認が混み合っています。1分ほどおいてもう一度お試しください。"
+      : e.message === "none" ? "配信中の曲が見つかりませんでした。好きな曲を書き足すか、もう一度お試しください。"
+      : "AIにつながりませんでした。少しおいてもう一度お試しください。", 1);
+  } finally {
+    busy = false; $("go").disabled = false; $("bar").style.display = "none";
+    const a = document.querySelector(".again"); if (a) a.disabled = false;
+  }
+}
+function msg(t, err) { $("msg").textContent = t; $("msg").className = "msg" + (err ? " err" : ""); }
+$("go").onclick = () => ask(false);
+
+// ---- 表示 ----
+const PLAY = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="rgba(0,0,0,.35)"/><path d="M16 12l13 8-13 8z" fill="#fff"/></svg>';
+const STOP = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="rgba(0,0,0,.35)"/><rect x="14" y="13" width="4.5" height="14" fill="#fff"/><rect x="21.5" y="13" width="4.5" height="14" fill="#fff"/></svg>';
+const yt = v => "https://www.youtube.com/results?search_query=" + encodeURIComponent(v.artist + " " + v.title);
+const sp = v => "https://open.spotify.com/search/" + encodeURIComponent(v.artist + " " + v.title);
+const isFav = v => S.fav.some(f => f.id === v.id);
+const ngName = v => v.title + "／" + v.artist;
+function drawResult() {
+  const L = S.last;
+  if (!L) { $("result").innerHTML = ""; return; }
+  $("result").innerHTML =
+    (L.summary ? `<p class="summary">AIが読み取ったあなたの好み<b>${esc(L.summary)}</b></p>` : "") +
+    L.songs.map((v, i) => `
+    <article class="song" data-i="${i}">
+      <div class="art">${v.art ? `<img src="${esc(v.art)}" alt="">` : ""}${v.preview ? `<button class="pl" aria-label="${esc(v.title)} を試聴">${PLAY}</button>` : ""}</div>
+      <div class="info">
+        <div class="t">${esc(v.title)}</div>
+        <div class="a">${esc(v.artist)}<span>${esc([v.year, v.genre].filter(Boolean).join("・"))}</span></div>
+        ${v.reason ? `<p class="why">${esc(v.reason)}</p>` : ""}
+        <p class="note">${v.sub ? "AIが選んだアーティストの人気曲" : "AIが選んだ曲"}</p>
+        <div class="links">
+          ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">Apple Music</a>` : ""}
+          <a href="${esc(sp(v))}" target="_blank" rel="noopener">Spotify</a>
+          <a href="${esc(yt(v))}" target="_blank" rel="noopener">YouTube</a>
+          <span class="fb"><button class="lk${isFav(v) ? " on" : ""}">♡ 好き</button><button class="ng${S.ng.includes(ngName(v)) ? " on" : ""}">いまいち</button></span>
+        </div>
+      </div>
+    </article>`).join("") +
+    (L.rest && L.rest.length ? `<div class="card rest"><b>ほかにAIが挙げた曲</b><p class="note">曲の確認が混み合っていて、配信されているかを確かめられませんでした。曲名がちがうこともあります。</p><ul>${L.rest.map(s => `<li>${esc(s.title)}／${esc(s.artist)} <a href="${esc(yt(s))}" target="_blank" rel="noopener">YouTubeで探す</a></li>`).join("")}</ul></div>` : "") +
+    `<button class="again" type="button">ほかの曲もさがす</button>`;
+}
+$("result").onclick = e => {
+  if (e.target.closest(".again")) { ask(true); return; }
+  const card = e.target.closest(".song"); if (!card) return;
+  const v = S.last.songs[+card.dataset.i];
+  if (e.target.closest(".pl")) { play(v, e.target.closest(".pl")); return; }
+  if (e.target.closest(".lk")) {
+    if (isFav(v)) S.fav = S.fav.filter(f => f.id !== v.id);
+    else { S.fav.unshift({ id: v.id, title: v.title, artist: v.artist, art: v.art, url: v.url, preview: v.preview }); S.ng = S.ng.filter(x => x !== ngName(v)); }
+  } else if (e.target.closest(".ng")) {
+    if (S.ng.includes(ngName(v))) S.ng = S.ng.filter(x => x !== ngName(v));
+    else { S.ng.unshift(ngName(v)); S.ng = S.ng.slice(0, 20); S.fav = S.fav.filter(f => f.id !== v.id); }
+  } else return;
+  save(); drawResult(); drawFavs();
+};
+// 試聴（1曲ずつ）
+const player = $("player"); let playing = null;
+function play(v, btn) {
+  document.querySelectorAll(".pl.on").forEach(b => { b.classList.remove("on"); b.innerHTML = PLAY; });
+  if (playing === v.preview) { player.pause(); playing = null; return; }
+  player.src = v.preview; player.play().catch(() => {}); playing = v.preview;
+  btn.classList.add("on"); btn.innerHTML = STOP;
+}
+player.onended = () => { playing = null; document.querySelectorAll(".pl.on").forEach(b => { b.classList.remove("on"); b.innerHTML = PLAY; }); };
+
+function drawFavs() {
+  $("favs").innerHTML = S.fav.length ? S.fav.map((f, i) => `
+    <li>${f.art ? `<img src="${esc(f.art)}" alt="" loading="lazy">` : `<img alt="">`}
+      <div class="n">${esc(f.title)}<small>${esc(f.artist)}</small></div>
+      ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">聴く</a>` : ""}
+      <button data-i="${i}" aria-label="${esc(f.title)} を外す">×</button></li>`).join("")
+    : `<li class="empty">おすすめの曲に「♡ 好き」を付けると、ここに残ります。次のおすすめにも反映されます。</li>`;
+}
+$("favs").onclick = e => { const b = e.target.closest("button[data-i]"); if (!b) return; S.fav.splice(+b.dataset.i, 1); save(); drawFavs(); drawResult(); };
+drawResult(); drawFavs();
+</script>
+</body>
+</html>
