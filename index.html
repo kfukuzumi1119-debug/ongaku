@@ -98,7 +98,7 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:26px 16px 36px}
 footer a{color:var(--sub)}
 @media (max-width:480px){.song{gap:10px}.art{width:80px;height:80px}.t{font-size:16px}.links .fb{margin-left:0}}
 </style>
-<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どうやって曲を選んでいますか？", "acceptedAnswer": {"@type": "Answer", "text": "入力した好みを AI（Cloudflare Workers AI で動く OpenAI の gpt-oss-120b）に渡し、好みに合いそうなアーティストと曲、その理由を挙げてもらいます。AI は曲名を思い違えることがあるため、Apple の曲データ（iTunes Search API）で1曲ずつ配信されているかを確かめます。曲が見つかればその曲を、見つからなければそのアーティストの人気曲を表示します（カードに「AIが選んだ曲」「AIが選んだアーティストの人気曲」と書いてあります）。"}}, {"@type": "Question", "name": "試聴は無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Apple が公開している約30秒の試聴をそのまま再生しています。続きは各曲の「Apple Music」「Spotify」「YouTube」から聴けます（それぞれのサービスの条件に従います）。"}}, {"@type": "Question", "name": "性別や年代は何に使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "年代は「懐かしい曲」の参考にします。性別は答えなくても大丈夫で、性別だけで好みを決めつけないよう AI に伝えています。"}}, {"@type": "Question", "name": "入力した内容は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容と「♡」を付けた曲は、この端末のブラウザの中にだけ保存します。"}}, {"@type": "Question", "name": "毎回ちがう曲が出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "AI は毎回少しずつちがう曲を選びます。「ほかの曲もさがす」では、すでに紹介した曲を除いて選び直します。"}}]}</script><!--/FAQ-->
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どうやって曲を選んでいますか？", "acceptedAnswer": {"@type": "Answer", "text": "入力した好みを AI（Cloudflare Workers AI で動く OpenAI の gpt-oss-120b）に渡し、好みに合いそうなアーティストと曲、その理由を挙げてもらいます。AI は曲名を思い違えることがあるため、Apple の曲データ（iTunes Search API）で1曲ずつ配信されているかを確かめます。曲が見つかればその曲を、見つからなければそのアーティストの人気曲を表示します（カードに「AIが選んだ曲」「AIが選んだアーティストの人気曲」と書いてあります）。"}}, {"@type": "Question", "name": "試聴は無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Apple が公開している約30秒の試聴をそのまま再生しています。続きは各曲の「Apple Music」「Spotify」「YouTube」から聴けます（それぞれのサービスの条件に従います）。"}}, {"@type": "Question", "name": "性別や年代は何に使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "年代は「懐かしい曲」の参考にします。性別は答えなくても大丈夫で、性別だけで好みを決めつけないよう AI に伝えています。"}}, {"@type": "Question", "name": "入力した内容は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容、「♡」を付けた曲、曲の確認結果（7日間）は、この端末のブラウザの中にだけ保存します。"}}, {"@type": "Question", "name": "毎回ちがう曲が出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "AI は毎回少しずつちがう曲を選びます。「ほかの曲もさがす」では、すでに紹介した曲を除いて選び直します。"}}]}</script><!--/FAQ-->
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -154,7 +154,7 @@ footer a{color:var(--sub)}
       <dt>性別や年代は何に使いますか？</dt>
       <dd>年代は「懐かしい曲」の参考にします。性別は答えなくても大丈夫で、性別だけで好みを決めつけないよう AI に伝えています。</dd>
       <dt>入力した内容は保存されますか？</dt>
-      <dd>おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容と「♡」を付けた曲は、この端末のブラウザの中にだけ保存します。</dd>
+      <dd>おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容、「♡」を付けた曲、曲の確認結果（7日間）は、この端末のブラウザの中にだけ保存します。</dd>
       <dt>毎回ちがう曲が出ますか？</dt>
       <dd>AI は毎回少しずつちがう曲を選びます。「ほかの曲もさがす」では、すでに紹介した曲を除いて選び直します。</dd>
     </dl>
@@ -205,12 +205,19 @@ const norm = s => String(s || "").toLowerCase().normalize("NFKC")
   .replace(/[\(（\[【].*?[\)）\]】]/g, "").replace(/feat\..*$/, "")
   .replace(/[\s・\-‐－_.,、。'’"“”!！?？&＆~〜:：\/]/g, "");
 const near = (a, b) => { a = norm(a); b = norm(b); return !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 2 && (a.includes(b) || b.includes(a)))); };
-// 検索結果はこのタブを閉じるまで覚えておく（Apple の検索は1分に20回ほどまで）
-const cache = {};
+// 検索結果は端末に7日間覚えておく（Apple の検索は1分に20回ほどまでで、混むと断られる）
+const IT_KEY = "ongaku-it", IT_DAYS = 7;
+let cache = {};
+try { const c = JSON.parse(localStorage.getItem(IT_KEY)) || {}; const lim = Date.now() - IT_DAYS * 864e5; for (const k in c) if (c[k].t > lim) cache[k] = c[k]; } catch (e) {}
+function saveCache() {
+  try {
+    const ks = Object.keys(cache).sort((a, b) => cache[b].t - cache[a].t).slice(0, 120);
+    localStorage.setItem(IT_KEY, JSON.stringify(Object.fromEntries(ks.map(k => [k, cache[k]]))));
+  } catch (e) {}
+}
 async function itunes(params) {
   const q = new URLSearchParams(Object.assign({ country: "JP", lang: "ja_jp", media: "music", entity: "song", limit: "50" }, params)).toString();
-  if (cache[q]) return cache[q];
-  try { const c = sessionStorage.getItem("it:" + q); if (c) return (cache[q] = JSON.parse(c)); } catch (e) {}
+  if (cache[q]) return cache[q].l;
   // 混み合うと 403 が返るので、少し待って3回まで試す
   let r;
   for (let i = 0; i < 4; i++) {
@@ -222,8 +229,8 @@ async function itunes(params) {
   const j = await r.json();
   const keep = ["trackId", "trackName", "artistName", "collectionName", "artworkUrl100", "trackViewUrl", "previewUrl", "releaseDate", "primaryGenreName"];
   const list = (j.results || []).filter(x => x.kind === "song" && x.trackViewUrl).map(x => Object.fromEntries(keep.map(k => [k, x[k]])));
-  try { sessionStorage.setItem("it:" + q, JSON.stringify(list)); } catch (e) {}
-  return (cache[q] = list);
+  cache[q] = { t: Date.now(), l: list }; saveCache();
+  return list;
 }
 function pack(x, s, sub) {
   return {
@@ -248,7 +255,9 @@ async function verify(s, used) {
   // アーティストで1回だけ検索し、その中から AI の挙げた曲をさがす。なければ人気曲（検索の上位）
   const r2 = await itunes({ term: s.artist, attribute: "artistTerm" });
   let c;
-  const real = r2.some(x => near(x.artistName, s.artist)) ? s.artist : mainArtist(r2);
+  // 「Kenshi Yonezu」のようなローマ字の姓名のときだけ、検索で大半を占める名前を本人とみなす
+  const romaji = /^[A-Za-z]+ [A-Za-z]+$/.test(s.artist.trim());
+  const real = r2.some(x => near(x.artistName, s.artist)) ? s.artist : romaji ? mainArtist(r2) : "";
   if (!real) return null;
   c = r2.filter(x => near(x.artistName, real) && near(x.trackName, s.title) && ok(x));
   if (c.length) return pack(best(c), s, false);
