@@ -204,7 +204,11 @@ if (S.f.era !== "どれでも" || S.f.dislikes || S.f.gender || S.f.age) $("more
 const norm = s => String(s || "").toLowerCase().normalize("NFKC")
   .replace(/[\(（\[【].*?[\)）\]】]/g, "").replace(/feat\..*$/, "")
   .replace(/[\s・\-‐－_.,、。'’"“”!！?？&＆~〜:：\/]/g, "");
-const near = (a, b) => { a = norm(a); b = norm(b); return !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 2 && (a.includes(b) || b.includes(a)))); };
+const near = (a, b) => {
+  a = norm(a); b = norm(b); if (!a || !b) return false; if (a === b) return true;
+  const [s, l] = a.length < b.length ? [a, b] : [b, a];
+  return s.length >= 3 && l.includes(s) && s.length / l.length >= 0.7;
+};
 // 検索結果は端末に7日間覚えておく（Apple の検索は1分に20回ほどまでで、混むと断られる）
 const IT_KEY = "ongaku-it", IT_DAYS = 7;
 let cache = {};
@@ -232,9 +236,16 @@ async function itunes(params) {
   cache[q] = { t: Date.now(), l: list }; saveCache();
   return list;
 }
+function cleanReason(s, x) {
+  // 理由の文に、表示する曲とちがう曲名（「」『』）が入っていたら消す（AI が作った曲名を見せないため）
+  let r = s.reason || "", bad = 0;
+  r = r.replace(/[「『]([^」』]+)[」』]/g, (m, t) => near(t, x.trackName) || near(t, x.artistName) ? m : (bad++, "この人の曲"));
+  if (bad > 1) r = x.artistName + "の音楽性が、あなたの好みに近いとAIが判断しました。";
+  return r;
+}
 function pack(x, s, sub) {
   return {
-    id: x.trackId, title: x.trackName, artist: x.artistName, reason: s.reason,
+    id: x.trackId, title: x.trackName, artist: x.artistName, reason: cleanReason(s, x),
     art: safeUrl((x.artworkUrl100 || "").replace("100x100bb", "200x200bb")), url: safeUrl(x.trackViewUrl),
     preview: safeUrl(x.previewUrl), year: (x.releaseDate || "").slice(0, 4), genre: x.primaryGenreName || "",
     sub: sub ? s.title : ""
@@ -308,16 +319,27 @@ async function ask(more) {
       }
     }
     await Promise.all([worker(), worker()]);
+    // 混み合って確かめられなかった曲は、少し待ってから1曲ずつ確かめ直す（確かめられない曲は出さない）
+    if (limited && out.length < 5) {
+      const retry = failed.concat(queue);
+      for (let k = 0; k < retry.length && out.length < 8; k++) {
+        msg(`混み合っているので、ゆっくり確かめています…（あと${retry.length - k}曲）`);
+        await new Promise(r => setTimeout(r, 2500));
+        try {
+          const v = await verify(retry[k], used);
+          if (v && !used.has(v.id) && !per[norm(v.artist)] && !likedArtist(v.artist)) { used.add(v.id); per[norm(v.artist)] = 1; out.push(v); }
+        } catch (e) {}
+      }
+    }
     out.splice(8);
-    const rest = limited ? failed.concat(queue).slice(0, Math.max(0, 8 - out.length)) : [];
-    if (!out.length && !rest.length) throw new Error(limited ? "itunes" : "none");
+    if (!out.length) throw new Error(limited ? "itunes" : "none");
     // 並びは AI の順に戻す
     const order = j.songs.map(s => norm(s.artist));
     out.sort((a, b) => order.findIndex(x => near(x, a.artist)) - order.findIndex(x => near(x, b.artist)));
     S.seenName = S.seenName || {};
     out.forEach(v => { const k = norm(v.title) + "|" + norm(v.artist); if (!S.seen.includes(k)) S.seen.push(k); S.seenName[k] = v.title + "／" + v.artist; });
     if (S.seen.length > 120) { S.seen.splice(0, S.seen.length - 120); for (const k in S.seenName) if (!S.seen.includes(k)) delete S.seenName[k]; }
-    S.last = { summary: j.summary, songs: out, rest: rest.map(s => ({ title: s.title, artist: s.artist })), at: Date.now() };
+    S.last = { summary: j.summary, songs: out, at: Date.now() };
     save(); drawResult(); msg("");
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (e) {
@@ -360,7 +382,6 @@ function drawResult() {
         </div>
       </div>
     </article>`).join("") +
-    (L.rest && L.rest.length ? `<div class="card rest"><b>ほかにAIが挙げた曲</b><p class="note">曲の確認が混み合っていて、配信されているかを確かめられませんでした。曲名がちがうこともあります。</p><ul>${L.rest.map(s => `<li>${esc(s.title)}／${esc(s.artist)} <a href="${esc(yt(s))}" target="_blank" rel="noopener">YouTubeで探す</a></li>`).join("")}</ul></div>` : "") +
     `<button class="again" type="button">ほかの曲もさがす</button>`;
 }
 $("result").onclick = e => {
