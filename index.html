@@ -98,8 +98,9 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:26px 16px 36px}
 footer a{color:var(--sub)}
 @media (max-width:480px){.song{gap:10px}.art{width:80px;height:80px}.t{font-size:16px}.links .fb{margin-left:0}}
 </style>
-<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どうやって曲を選んでいますか？", "acceptedAnswer": {"@type": "Answer", "text": "入力した好みを AI（Cloudflare Workers AI で動く OpenAI の gpt-oss-120b）に渡し、好みに合いそうなアーティストと曲、その理由を挙げてもらいます。AI は曲名を思い違えることがあるため、Apple の曲データ（iTunes Search API）で1曲ずつ配信されているかを確かめます。曲が見つかればその曲を、見つからなければそのアーティストの人気曲を表示します（カードに「AIが選んだ曲」「AIが選んだアーティストの人気曲」と書いてあります）。"}}, {"@type": "Question", "name": "試聴は無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Apple が公開している約30秒の試聴をそのまま再生しています。続きは各曲の「Apple Music」「Spotify」「YouTube」から聴けます（それぞれのサービスの条件に従います）。"}}, {"@type": "Question", "name": "性別や年代は何に使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "年代は「懐かしい曲」の参考にします。性別は答えなくても大丈夫で、性別だけで好みを決めつけないよう AI に伝えています。"}}, {"@type": "Question", "name": "入力した内容は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容、「♡」を付けた曲、曲の確認結果（7日間）は、この端末のブラウザの中にだけ保存します。"}}, {"@type": "Question", "name": "毎回ちがう曲が出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "AI は毎回少しずつちがう曲を選びます。「ほかの曲もさがす」では、すでに紹介した曲を除いて選び直します。"}}]}</script><!--/FAQ-->
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どうやって曲を選んでいますか？", "acceptedAnswer": {"@type": "Answer", "text": "入力した好みを AI（Cloudflare Workers AI で動く OpenAI の gpt-oss-120b）に渡し、好みに合いそうなアーティストと曲、その理由を挙げてもらいます。AI は曲名を思い違えることがあるため、Apple の曲データ（iTunes Search API）で1曲ずつ配信されているかを確かめます。曲が見つかればその曲を、見つからなければそのアーティストの人気曲を表示します（カードに「AIが選んだ曲」「AIが選んだアーティストの人気曲」と書いてあります）。"}}, {"@type": "Question", "name": "試聴は無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Apple が公開している約30秒の試聴をそのまま再生しています。続きは各曲の「Apple Music」「Spotify」「YouTube」から聴けます（それぞれのサービスの条件に従います）。"}}, {"@type": "Question", "name": "性別や年代は何に使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "年代は「懐かしい曲」の参考にします。性別は答えなくても大丈夫で、性別だけで好みを決めつけないよう AI に伝えています。"}}, {"@type": "Question", "name": "入力した内容は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容、「♡」を付けた曲、曲の確認結果（7日間）は、この端末のブラウザの中にだけ保存します。"}}, {"@type": "Question", "name": "毎回ちがう曲が出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "AI は毎回少しずつちがう曲を選びます。「ほかの曲もさがす」では、すでに紹介した曲を除いて選び直します。"}}, {"@type": "Question", "name": "好きな曲もジャンルも決まっていないときは？", "acceptedAnswer": {"@type": "Answer", "text": "どちらか1つは必要です。迷ったら、最近耳に残った曲を1つだけ書くか、気になるジャンルを1つ選んで、気分を「今の気分・聞く場面」から選んでください。"}}, {"@type": "Question", "name": "古い曲や洋楽も出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "出ます。「もっとくわしく」で曲の年代を選べ、国や地域も選べます。指定しなければ、入れた曲やジャンルに合わせてAIが選びます。"}}]}</script><!--/FAQ-->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "好みの音楽さがし", "url": "https://ongaku.hibitool.com/", "description": "いま好きな曲やアーティスト、好きなジャンル・気分を選ぶと、AIがあなたの好みに合いそうな曲を選んで紹介します。曲はすべて配信中の実在の曲だけで、その場で30秒試聴でき、Apple Music・Spotify・YouTubeで続きを聴けます。登録不要・無料。", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<style>.tsukaikata ol,.tsukaikata ul{margin:4px 0 14px;padding-left:1.5em}.tsukaikata li{margin:5px 0;line-height:1.75}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -143,9 +144,17 @@ footer a{color:var(--sub)}
     <ul class="favs" id="favs"></ul>
   </section>
 
-  <section class="read">
+  <section class="tsukaikata read">
     <h2>使い方</h2>
     <p>「いま好きな曲・アーティスト」に1曲でも書くと、その曲に近い雰囲気の曲が選ばれやすくなります。ジャンルや気分だけでも選べます。気に入った曲に「♡」、合わなかった曲に「いまいち」を付けてから「ほかの曲もさがす」を押すと、その感想をふまえて次の曲を選び直します。</p>
+    <h2 style="margin-top:14px">こんなときに便利</h2>
+    <ul>
+      <li><b>いつも同じ曲ばかり聞いているとき</b>：好きな曲を1〜2曲書くと、別のアーティストから似た雰囲気の曲を出します。1組につき1曲ずつなので、知らない名前に出会いやすくなります。</li>
+      <li><b>作業やドライブの曲を探すとき</b>：アーティスト名を入れず、ジャンルと「今の気分・聞く場面」だけで選ぶと、好みに引っぱられずに場面に合う曲が集まります。</li>
+      <li><b>家族や友人の好みに合わせたいとき</b>：相手の好きな曲と年代を入れると、一緒に聞けそうな曲の手がかりになります。</li>
+    </ul>
+    <h2>好みに合う曲を出すコツ</h2>
+    <p>ぴったり来ないときは、入れる情報を1つずつ変えてみてください。曲名は「アーティスト名 曲名」のように両方書くと、同じ題名の別の曲と取り違えにくくなります。暗い曲ばかり出るなら気分を足し、苦手な声や音があれば「苦手なもの」に書きます。1回に出るのは8曲までで、選び終わるまで20秒ほどかかります。</p>
     <h2 style="margin-top:14px">よくある質問</h2>
     <dl class="faq">
       <dt>どうやって曲を選んでいますか？</dt>
@@ -158,6 +167,10 @@ footer a{color:var(--sub)}
       <dd>おすすめを選ぶために、入力した好み（性別・年代を含む）を当サイトの AI サーバーに送りますが、サーバーには保存しません。曲の確認では曲名とアーティスト名を Apple に送ります。入力欄の内容、「♡」を付けた曲、曲の確認結果（7日間）は、この端末のブラウザの中にだけ保存します。</dd>
       <dt>毎回ちがう曲が出ますか？</dt>
       <dd>AI は毎回少しずつちがう曲を選びます。「ほかの曲もさがす」では、すでに紹介した曲を除いて選び直します。</dd>
+      <dt>好きな曲もジャンルも決まっていないときは？</dt>
+      <dd>どちらか1つは必要です。迷ったら、最近耳に残った曲を1つだけ書くか、気になるジャンルを1つ選んで、気分を「今の気分・聞く場面」から選んでください。</dd>
+      <dt>古い曲や洋楽も出ますか？</dt>
+      <dd>出ます。「もっとくわしく」で曲の年代を選べ、国や地域も選べます。指定しなければ、入れた曲やジャンルに合わせてAIが選びます。</dd>
     </dl>
   </section>
 </main>
